@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АвтоБаня · PAV Deteiling — Детейлинг и автомойка в ст. Северской</title>
+  <meta name="description" content="АвтоБаня · PAV Deteiling club в ст. Северской (ул. Западная, 11Б/Б). Трёхфазная мойка, полировка, керамика, оклейка, тонировка. Рейтинг 5.0 на Яндекс Картах." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080A'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%23F97316' stroke-width='4'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='20' fill='%23F97316'%3EPAV%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: #07080A;
+      color: #F3F4F6;
+    }
+    h1, h2, h3, .font-display { font-family: 'Unbounded', sans-serif; }
+    .titan-card {
+      background: linear-gradient(180deg, rgba(17,20,27,0.96) 0%, rgba(12,14,19,0.98) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .btn-orange {
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+      color: #07080A;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-orange:hover { transform: translateY(-1px); opacity: 0.95; }
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+    .leaflet-control-attribution, .leaflet-attribution-flag { display: none !important; }
+    .leaflet-container { background: #07080A !important; font-family: 'Manrope', sans-serif !important; }
+    .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(92%) grayscale(30%); }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+      background: #11141B !important;
+      color: #F3F4F6 !important;
+      border: 1px solid rgba(249,115,22,0.4);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.65) !important;
+    }
+  </style>
+</head>
+<body class="bg-[#07080A] text-[#F3F4F6] antialiased overflow-x-hidden">
+
+  <!-- Шапка -->
+  <header class="sticky top-0 z-40 bg-[#07080A]/95 backdrop-blur-md border-b border-white/10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="#" class="flex items-center gap-2.5 whitespace-nowrap min-w-0">
+        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#F97316] text-[#07080A] flex items-center justify-center font-display font-extrabold text-[11px] sm:text-xs shrink-0">
+          PAV
+        </span>
+        <span class="min-w-0">
+          <span class="block font-display text-xs sm:text-sm font-bold tracking-tight text-white truncate">АвтоБаня · PAV Deteiling</span>
+          <span class="hidden sm:block text-[11px] text-zinc-400">ст. Северская • ул. Западная, 11Б/Б</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm text-zinc-400">
+        <a href="#services" class="hover:text-white transition whitespace-nowrap">Услуги и цены</a>
+        <a href="#calculator" class="hover:text-white transition whitespace-nowrap">Калькулятор</a>
+        <a href="#comfort" class="hover:text-white transition whitespace-nowrap">Боксы и кафе</a>
+        <a href="#reviews" class="hover:text-white transition whitespace-nowrap">Отзывы 5.0</a>
+        <a href="#contacts" class="hover:text-white transition whitespace-nowrap">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="tel:+79180962900" class="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-zinc-200 hover:text-[#F97316] transition whitespace-nowrap">
+          <i data-lucide="phone" class="w-4 h-4 text-[#F97316]"></i>
+          +7 (918) 096-29-00
+        </a>
+        <a href="https://wa.me/79180962900" target="_blank" rel="noopener noreferrer" class="btn-orange px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">
+          <span class="sm:hidden">Запись</span>
+          <span class="hidden sm:inline">Записаться в WA</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1-й экран (Hero) -->
+  <section class="relative border-b border-white/10 overflow-hidden bg-gradient-to-b from-[#0C0F15] to-[#07080A]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-7 min-w-0 space-y-5">
+        <a href="https://yandex.ru/maps/org/pav_deteiling/105556338960/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#11141B] border border-orange-500/35 text-[11px] sm:text-xs text-zinc-200 hover:border-orange-400 transition max-w-full">
+          <i data-lucide="star" class="w-3.5 h-3.5 text-[#F97316] fill-[#F97316] shrink-0"></i>
+          <span class="leading-snug">5.0 на Яндекс Картах (33 оценки • 28 отзывов) • ст. Северская</span>
+        </a>
+
+        <h1 class="text-2xl sm:text-5xl font-extrabold leading-[1.15] tracking-tight text-white break-words">
+          АвтоБаня · <span class="text-[#F97316]">PAV Deteiling</span>
+        </h1>
+
+        <p class="text-sm sm:text-lg text-zinc-300 max-w-2xl leading-relaxed">
+          Детейлинг-студия и трёхфазная мойка в ст. Северской на ул. Западной, 11Б/Б. Личный контроль качества каждого авто, 2 просторных бокса под сотовым светом и зона ожидания с кофе.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
+          <div class="titan-card rounded-xl p-3 sm:p-3.5 min-w-0">
+            <div class="font-display text-base sm:text-xl font-bold text-[#F97316]">5.0 ★</div>
+            <div class="text-xs font-semibold text-white mt-0.5">Яндекс Карты</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">28 живых отзывов</div>
+          </div>
+          <div class="titan-card rounded-xl p-3 sm:p-3.5 min-w-0">
+            <div class="font-display text-base sm:text-xl font-bold text-[#F97316]">от 800 ₽</div>
+            <div class="text-xs font-semibold text-white mt-0.5">3-фазная мойка</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">Без разводов и пропусков</div>
+          </div>
+          <div class="titan-card rounded-xl p-3 sm:p-3.5 min-w-0">
+            <div class="font-display text-base sm:text-xl font-bold text-[#F97316]">2 бокса</div>
+            <div class="text-xs font-semibold text-white mt-0.5">LED-свет</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">Для мойки и детейлинга</div>
+          </div>
+          <div class="titan-card rounded-xl p-3 sm:p-3.5 min-w-0">
+            <div class="font-display text-base sm:text-xl font-bold text-[#F97316]">09–20</div>
+            <div class="text-xs font-semibold text-white mt-0.5">Ежедневно</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">Без выходных</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
+          <a href="#calculator" class="btn-orange px-6 py-3.5 sm:py-4 rounded-xl font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2.5">
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+            <span>Рассчитать стоимость</span>
+          </a>
+          <a href="https://wa.me/79180962900?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%90%D0%B2%D1%82%D0%BE%D0%91%D0%B0%D0%BD%D1%8E%20%C2%B7%20PAV%20Deteiling." target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 sm:py-4 rounded-xl bg-[#11141B] hover:bg-[#191E29] border border-white/15 text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 transition">
+            <i data-lucide="message-circle" class="w-4 h-4 text-[#F97316]"></i>
+            <span>Записаться в WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Реальное фото BMW клиента студии -->
+      <div class="lg:col-span-5 min-w-0">
+        <div class="titan-card rounded-2xl overflow-hidden shadow-2xl">
+          <div class="relative">
+            <img src="https://avatars.mds.yandex.net/get-altay/17677530/2a0000019cbfef16ee58d9fcbf7fbb0b0157/XXXL" alt="BMW в АвтоБаня PAV Deteiling ст. Северская" class="w-full h-64 sm:h-[390px] object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#07080A] via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[11px] uppercase tracking-wider text-[#F97316] font-semibold">Реальное фото • ст. Северская</div>
+                <div class="text-sm sm:text-base font-bold text-white">АвтоБаня · PAV Deteiling club</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-[#07080A]/85 border border-white/10 text-xs text-zinc-300 whitespace-nowrap shrink-0">Западная, 11Б/Б</span>
+            </div>
+          </div>
+          <div class="p-4 grid grid-cols-2 gap-3 border-t border-white/10 text-xs">
+            <div class="flex items-center gap-2 text-zinc-300">
+              <i data-lucide="coffee" class="w-4 h-4 text-[#F97316] shrink-0"></i>
+              <span>Зона ожидания с кафе и Wi-Fi</span>
+            </div>
+            <div class="flex items-center gap-2 text-zinc-300">
+              <i data-lucide="credit-card" class="w-4 h-4 text-[#F97316] shrink-0"></i>
+              <span>Карта и СБП / QR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Свайпаемые карточки всех 7 услуг + допы -->
+  <section id="services" class="py-14 sm:py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-xs uppercase tracking-widest text-[#F97316] font-semibold mb-1.5">Реальный прайс</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Услуги и цены</h2>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="scrollCarousel('services-track', -310)" class="w-10 h-10 rounded-xl bg-[#11141B] border border-white/10 flex items-center justify-center hover:border-[#F97316] transition" aria-label="Назад">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="scrollCarousel('services-track', 310)" class="w-10 h-10 rounded-xl bg-[#11141B] border border-white/10 flex items-center justify-center hover:border-[#F97316] transition" aria-label="Вперёд">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between sm:hidden mb-3 text-xs text-zinc-400">
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="move-horizontal" class="w-3.5 h-3.5 text-[#F97316]"></i> Листайте свайпом</span>
+        <span>7 основных услуг</span>
+      </div>
+
+      <!-- 7 свайпаемых карточек -->
+      <div id="services-track" class="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-3">
+        <!-- 1. Трёхфазная мойка -->
+        <div class="min-w-[275px] sm:min-w-[310px] snap-start titan-card rounded-2xl overflow-hidden flex flex-col">
+          <img src="https://avatars.mds.yandex.net/get-altay/15383884/2a00000199abde94bf269087320c64830ea3/XXXL" alt="Трёхфазная мойка в боксе" class="w-full h-44 object-cover" />
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-base text-white mb-1">Трёхфазная мойка</h3>
+              <p class="text-xs sm:text-sm text-zinc-400">Предварительная пена, бережная ручная вторая фаза и защитный консервант.</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="font-display font-bold text-[#F97316]">от 800 ₽</span>
+              <a href="#calculator" class="text-xs font-semibold text-zinc-200 hover:text-[#F97316]">В расчёт →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Мойка двигателя -->
+        <div class="min-w-[275px] sm:min-w-[310px] snap-start titan-card rounded-2xl overflow-hidden flex flex-col">
+          <img src="https://avatars.mds.yandex.net/get-altay/20880388/2a0000019fa8cb0a87332dd85d4e5c095a1a/XXXL" alt="Мойка двигателя" class="w-full h-44 object-cover" />
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-base text-white mb-1">Мойка двигателя</h3>
+              <p class="text-xs sm:text-sm text-zinc-400">Безопасная очистка моторного отсека диэлектрическим составом и консервация пластика.</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="font-display font-bold text-[#F97316]">от 1 500 ₽</span>
+              <a href="#calculator" class="text-xs font-semibold text-zinc-200 hover:text-[#F97316]">В расчёт →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Полировка фар -->
+        <div class="min-w-[275px] sm:min-w-[310px] snap-start titan-card rounded-2xl overflow-hidden flex flex-col">
+          <img src="https://avatars.mds.yandex.net/get-altay/18376122/2a000001999c27753676771d5c403c4b4702/XXXL" alt="Полировка фар в боксе" class="w-full h-44 object-cover" />
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-base text-white mb-1">Полировка фар</h3>
+              <p class="text-xs sm:text-sm text-zinc-400">Возвращаем прозрачность помутневшему пластику и восстанавливаем свет ночью.</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="font-display font-bold text-[#F97316]">от 2 000 ₽</span>
+              <a href="#calculator" class="text-xs font-semibold text-zinc-200 hover:text-[#F97316]">В расчёт →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Оклейка кузова -->
+        <div class="min-w-[275px] sm:min-w-[310px] snap-start titan-card rounded-2xl overflow-hidden flex flex-col">
+          <img src="https://avatars.mds.yandex.net/get-altay/18116908/2a0000019cbfef3760bb336745377d227143/XXXL" alt="Оклейка кузова" class="w-full h-44 object-cover" />
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-base text-white mb-1">Оклейка кузова</h3>
+              <p class="text-xs sm:text-sm text-zinc-400">Защита зон риска или всего кузова плёнкой от сколов, пескоструя и веток.</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="font-display font-bold text-[#F97316]">от 5 000 ₽</span>
+              <a href="#calculator" class="text-xs font-semibold text-zinc-200 hover:text-[#F97316]">В расчёт →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Тонировка стёкол -->
+        <div class="min-w-[275px] sm:min-w-[310px] snap-start titan-card rounded-2xl overflow-hidden flex flex-col">
+          <img src="https://avatars.mds.yandex.net/get-altay/16487830/2a000001999c27910d768863924c4630233d/XXXL" alt="Тонировка стёкол" class="w-full h-44 object-cover" />
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-base text-white mb-1">Тонировка стёкол</h3>
+              <p class="text-xs sm:text-sm text-zinc-400">Атермальная и тёмная плёнка без пузырей, пыли и заломов с аккуратным подрезом.</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="font-display font-bold text-[#F97316]">от 8 000 ₽</span>
+              <a href="#calculator" class="text-xs font-semibold text-zinc-200 hover:text-[#F97316]">В расчёт →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Полировка кузова -->
+        <div class="min-w-[275px] sm:min-w-[310px] snap-start titan-card rounded-2xl overflow-hidden flex flex-col">
+          <img src="https://avatars.mds.yandex.net/get-altay/16374562/2a000001999fe3324b0e46b6f9f400d727c4/XXXL" alt="Полировка кузова под LED-светом" class="w-full h-44 object-cover" />
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-base text-white mb-1">Полировка кузова</h3>
+              <p class="text-xs sm:text-sm text-zinc-400">Удаление паутинки, царапин и голограмм под контролем детейлинг-ламп.</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="font-display font-bold text-[#F97316]">от 10 000 ₽</span>
+              <a href="#calculator" class="text-xs font-semibold text-zinc-200 hover:text-[#F97316]">В расчёт →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Керамическое покрытие кузова -->
+        <div class="min-w-[275px] sm:min-w-[310px] snap-start titan-card rounded-2xl overflow-hidden flex flex-col">
+          <img src="https://avatars.mds.yandex.net/get-altay/20249436/2a0000019cbfef63522bb1d757ca846b6a8a/XXXL" alt="Керамическое покрытие кузова" class="w-full h-44 object-cover" />
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="font-bold text-base text-white mb-1">Керамическое покрытие кузова</h3>
+              <p class="text-xs sm:text-sm text-zinc-400">Глубокий мокрый блеск, мощный гидрофоб и защита ЛКП от реагентов и солнца.</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <span class="font-display font-bold text-[#F97316]">от 10 000 ₽</span>
+              <a href="#calculator" class="text-xs font-semibold text-zinc-200 hover:text-[#F97316]">В расчёт →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Доп. услуги / теги -->
+      <div class="mt-8 pt-6 border-t border-white/10">
+        <div class="text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-3">Также выполняем:</div>
+        <div class="flex flex-wrap gap-2">
+          <a href="https://wa.me/79180962900?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%85%D0%B8%D0%BC%D1%87%D0%B8%D1%81%D1%82%D0%BA%D0%B0%20%D1%81%D0%B0%D0%BB%D0%BE%D0%BD%D0%B0." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-[#11141B] border border-white/10 hover:border-[#F97316] text-xs font-medium text-zinc-200 transition">Химчистка салона</a>
+          <a href="https://wa.me/79180962900?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-[#11141B] border border-white/10 hover:border-[#F97316] text-xs font-medium text-zinc-200 transition">Предпродажная подготовка</a>
+          <a href="https://wa.me/79180962900?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B2%D0%BE%D1%81%D0%BA." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-[#11141B] border border-white/10 hover:border-[#F97316] text-xs font-medium text-zinc-200 transition">Защитный воск</a>
+          <a href="https://wa.me/79180962900?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%87%D0%B5%D1%80%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%80%D0%B5%D0%B7%D0%B8%D0%BD%D1%8B." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-[#11141B] border border-white/10 hover:border-[#F97316] text-xs font-medium text-zinc-200 transition">Чернение резины</a>
+          <a href="https://wa.me/79180962900?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BC%D0%BE%D0%B9%D0%BA%D0%B0%20%D0%B4%D0%BD%D0%B8%D1%89%D0%B0." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-[#11141B] border border-white/10 hover:border-[#F97316] text-xs font-medium text-zinc-200 transition">Мойка днища</a>
+          <a href="https://wa.me/79180962900?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-orange-500/15 border border-orange-500/35 hover:border-[#F97316] text-xs font-semibold text-[#F97316] transition">Подарочные сертификаты</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Мини-калькулятор расчёта с отправкой в WhatsApp -->
+  <section id="calculator" class="py-14 sm:py-20 border-b border-white/10 bg-[#0B0D12]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <div class="text-xs uppercase tracking-widest text-[#F97316] font-semibold mb-1.5">Предварительная смета</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Мини-калькулятор стоимости</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">Отметьте нужные услуги — получите ориентировочную цену и отправьте заявку в WhatsApp в 1 клик.</p>
+      </div>
+
+      <div class="titan-card rounded-2xl p-5 sm:p-8 shadow-2xl grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-7 min-w-0 space-y-5">
+          <div>
+            <label class="block text-xs text-zinc-400 mb-2">Класс автомобиля</label>
+            <select id="car-class" onchange="calcPavPrice()" class="w-full px-4 py-3 rounded-xl bg-[#07080A] border border-white/15 text-white text-base sm:text-sm focus:border-[#F97316] focus:outline-none">
+              <option value="1">Седан / Хэтчбек (базовая цена)</option>
+              <option value="1.15">Кроссовер (+15% к объёму работ)</option>
+              <option value="1.3">Внедорожник / Минивэн (+30%)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="text-xs text-zinc-400 mb-2">Выберите услуги:</div>
+            <div class="grid sm:grid-cols-2 gap-2.5 text-sm">
+              <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#07080A] border border-white/10 cursor-pointer hover:border-[#F97316]/60">
+                <span class="flex items-center gap-2.5"><input type="checkbox" class="pav-srv w-4 h-4 accent-[#F97316]" value="800" data-name="Трёхфазная мойка" checked onchange="calcPavPrice()" /><span>Трёхфазная мойка</span></span>
+                <span class="text-xs font-bold text-[#F97316] whitespace-nowrap">от 800 ₽</span>
+              </label>
+              <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#07080A] border border-white/10 cursor-pointer hover:border-[#F97316]/60">
+                <span class="flex items-center gap-2.5"><input type="checkbox" class="pav-srv w-4 h-4 accent-[#F97316]" value="1500" data-name="Мойка двигателя" onchange="calcPavPrice()" /><span>Мойка двигателя</span></span>
+                <span class="text-xs font-bold text-[#F97316] whitespace-nowrap">от 1 500 ₽</span>
+              </label>
+              <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#07080A] border border-white/10 cursor-pointer hover:border-[#F97316]/60">
+                <span class="flex items-center gap-2.5"><input type="checkbox" class="pav-srv w-4 h-4 accent-[#F97316]" value="2000" data-name="Полировка фар" onchange="calcPavPrice()" /><span>Полировка фар</span></span>
+                <span class="text-xs font-bold text-[#F97316] whitespace-nowrap">от 2 000 ₽</span>
+              </label>
+              <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#07080A] border border-white/10 cursor-pointer hover:border-[#F97316]/60">
+                <span class="flex items-center gap-2.5"><input type="checkbox" class="pav-srv w-4 h-4 accent-[#F97316]" value="5000" data-name="Оклейка кузова" onchange="calcPavPrice()" /><span>Оклейка кузова</span></span>
+                <span class="text-xs font-bold text-[#F97316] whitespace-nowrap">от 5 000 ₽</span>
+              </label>
+              <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#07080A] border border-white/10 cursor-pointer hover:border-[#F97316]/60">
+                <span class="flex items-center gap-2.5"><input type="checkbox" class="pav-srv w-4 h-4 accent-[#F97316]" value="8000" data-name="Тонировка стёкол" onchange="calcPavPrice()" /><span>Тонировка стёкол</span></span>
+                <span class="text-xs font-bold text-[#F97316] whitespace-nowrap">от 8 000 ₽</span>
+              </label>
+              <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#07080A] border border-white/10 cursor-pointer hover:border-[#F97316]/60">
+                <span class="flex items-center gap-2.5"><input type="checkbox" class="pav-srv w-4 h-4 accent-[#F97316]" value="10000" data-name="Полировка кузова" onchange="calcPavPrice()" /><span>Полировка кузова</span></span>
+                <span class="text-xs font-bold text-[#F97316] whitespace-nowrap">от 10 000 ₽</span>
+              </label>
+              <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#07080A] border border-white/10 cursor-pointer hover:border-[#F97316]/60 sm:col-span-2">
+                <span class="flex items-center gap-2.5"><input type="checkbox" class="pav-srv w-4 h-4 accent-[#F97316]" value="10000" data-name="Керамическое покрытие кузова" onchange="calcPavPrice()" /><span>Керамическое покрытие кузова</span></span>
+                <span class="text-xs font-bold text-[#F97316] whitespace-nowrap">от 10 000 ₽</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 min-w-0 bg-[#07080A] rounded-xl p-5 sm:p-6 border border-orange-500/30 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-wider text-zinc-400">
+            <span>Ориентировочно</span>
+            <span class="text-[#F97316] font-semibold">ст. Северская</span>
+          </div>
+          <div id="pav-total" class="font-display text-3xl sm:text-4xl font-extrabold text-[#F97316]">от 800 ₽</div>
+          <p id="pav-summary" class="text-sm text-zinc-300 leading-relaxed">Выбрано: Трёхфазная мойка (Седан / Хэтчбек).</p>
+          <a id="pav-wa-btn" href="https://wa.me/79180962900" target="_blank" rel="noopener noreferrer" class="btn-orange w-full py-3.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 text-center">
+            <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+            <span>Записаться с расчётом в WhatsApp</span>
+          </a>
+          <p class="text-[11px] text-zinc-500 leading-relaxed">Расчёт носит ориентировочный характер и не является публичной офертой (ст. 437 ГК РФ).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок доверия и комфорта (реальные фото комплекса) -->
+  <section id="comfort" class="py-14 sm:py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-8">
+        <div class="text-xs uppercase tracking-widest text-[#F97316] font-semibold mb-1.5">Условия и комфорт</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">2 бокса, зона ожидания с кафе и личный контроль</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="titan-card rounded-2xl overflow-hidden">
+          <img src="https://avatars.mds.yandex.net/get-altay/15286626/2a000001999feaa547f880db7ab58c9da3a9/XXXL" alt="2 просторных бокса АвтоБаня" class="w-full h-48 object-cover" />
+          <div class="p-5 space-y-1.5">
+            <h3 class="font-bold text-base text-white">2 просторных бокса и парковка</h3>
+            <p class="text-sm text-zinc-400">Удобный заезд с ул. Западной, 11Б/Б, дренаж и сотовое LED-освещение для детальной проверки.</p>
+          </div>
+        </div>
+
+        <div class="titan-card rounded-2xl overflow-hidden">
+          <img src="https://avatars.mds.yandex.net/get-altay/16329823/2a000001999fed75eadfdbc21c0979d37aaa/XXXL" alt="Зона ожидания с кофе и диванами" class="w-full h-48 object-cover" />
+          <div class="p-5 space-y-1.5">
+            <h3 class="font-bold text-base text-white">Зона ожидания с кафе и Wi-Fi</h3>
+            <p class="text-sm text-zinc-400">Удобные диваны, кондиционер и кофейный автомат, пока мастера приводят машину в порядок.</p>
+          </div>
+        </div>
+
+        <div class="titan-card rounded-2xl overflow-hidden">
+          <img src="https://avatars.mds.yandex.net/get-altay/16319048/2a000001999c27d4ab92075602b713f5fcbf/XXXL" alt="Тщательная уборка салона и химчистка" class="w-full h-48 object-cover" />
+          <div class="p-5 space-y-1.5">
+            <h3 class="font-bold text-base text-white">Оплата картой и по СБП / QR</h3>
+            <p class="text-sm text-zinc-400">Проверяем каждый автомобиль перед выдачей — никаких пропусков и разводов.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы (реальные с Яндекс Карт, рейтинг 5.0) -->
+  <section id="reviews" class="py-14 sm:py-20 border-b border-white/10 bg-[#0B0D12]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="text-xs uppercase tracking-widest text-[#F97316] font-semibold mb-1.5">Рейтинг 5.0 ★</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-1">28 отзывов на Яндекс Картах</h2>
+          <p class="text-sm text-zinc-400">Реальные оценки водителей из ст. Северской и края.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="scrollCarousel('reviews-track', -310)" class="w-10 h-10 rounded-xl bg-[#11141B] border border-white/10 flex items-center justify-center hover:border-[#F97316] transition" aria-label="Назад">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="scrollCarousel('reviews-track', 310)" class="w-10 h-10 rounded-xl bg-[#11141B] border border-white/10 flex items-center justify-center hover:border-[#F97316] transition" aria-label="Вперёд">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="reviews-track" class="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2">
+        <div class="min-w-[280px] sm:min-w-[340px] snap-start titan-card p-6 rounded-2xl space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[#F97316] text-sm font-bold">Артур Х.</span>
+            <span class="text-xs text-zinc-400">5.0 ★</span>
+          </div>
+          <p class="text-sm text-zinc-300 leading-relaxed">«Качество мойки на высшем уровне, использовали хорошую автохимию без разводов. Комфортная зона ожидания с удобными креслами и кофе».</p>
+        </div>
+
+        <div class="min-w-[280px] sm:min-w-[340px] snap-start titan-card p-6 rounded-2xl space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[#F97316] text-sm font-bold">Сергей Исраелян</span>
+            <span class="text-xs text-zinc-400">5.0 ★</span>
+          </div>
+          <p class="text-sm text-zinc-300 leading-relaxed">«Ребята ответственно подходят к задаче, руководитель Арам лично проверяет каждый авто перед выдачей на наличие недочётов. Качество бесспорно лучшее».</p>
+        </div>
+
+        <div class="min-w-[280px] sm:min-w-[340px] snap-start titan-card p-6 rounded-2xl space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[#F97316] text-sm font-bold">Виталик Крикуненко</span>
+            <span class="text-xs text-zinc-400">5.0 ★</span>
+          </div>
+          <p class="text-sm text-zinc-300 leading-relaxed">«Машину не помыли, а вылизали! Позже узнал о химчистке и сразу записался, в следующий раз на полировку фар и оклейку приеду».</p>
+        </div>
+
+        <div class="min-w-[280px] sm:min-w-[340px] snap-start titan-card p-6 rounded-2xl space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[#F97316] text-sm font-bold">Наталья Панченко</span>
+            <span class="text-xs text-zinc-400">5.0 ★</span>
+          </div>
+          <p class="text-sm text-zinc-300 leading-relaxed">«Большой спектр услуг от мойки до комплекса. Можно оставить ключи или подождать в комнате ожидания с кофемашиной».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Форма быстрой записи (152-ФЗ) -->
+  <section id="booking" class="py-14 sm:py-20 border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="titan-card rounded-2xl p-6 sm:p-10 shadow-2xl">
+        <div class="text-xs uppercase tracking-widest text-[#F97316] font-semibold mb-1.5">Без очередей</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Записаться на удобное время</h2>
+        <p class="text-zinc-400 text-sm sm:text-base mb-6">Оставьте имя и телефон — администратор согласует бокс и время визита.</p>
+
+        <form onsubmit="submitPavLead(event)" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input type="text" id="pav-name" required placeholder="Ваше имя" class="w-full px-4 py-3.5 rounded-xl bg-[#07080A] border border-white/15 text-white text-base sm:text-sm focus:border-[#F97316] focus:outline-none" />
+            <input type="tel" id="pav-phone" required placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3.5 rounded-xl bg-[#07080A] border border-white/15 text-white text-base sm:text-sm focus:border-[#F97316] focus:outline-none" />
+          </div>
+          <label class="flex items-start gap-3 text-xs text-zinc-400 cursor-pointer">
+            <input type="checkbox" id="pav-consent" onchange="togglePavSubmit()" class="mt-0.5 w-4 h-4 accent-[#F97316]" />
+            <span>
+              Я даю согласие на обработку персональных данных в соответствии с
+              <button type="button" onclick="openLegalModal('privacy')" class="text-[#F97316] underline">Политикой конфиденциальности (152-ФЗ)</button>
+              и принимаю
+              <button type="button" onclick="openLegalModal('terms')" class="text-[#F97316] underline">Пользовательское соглашение</button>.
+            </span>
+          </label>
+          <button type="submit" id="pav-submit" disabled class="btn-orange w-full py-4 rounded-xl font-bold text-sm sm:text-base disabled:opacity-40 disabled:cursor-not-allowed">
+            Отправить заявку на запись
+          </button>
+          <div id="pav-status" class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-4 text-sm text-emerald-300 space-y-2">
+            <div id="pav-status-text" class="font-semibold"></div>
+            <a id="pav-wa-direct" href="https://wa.me/79180962900" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-[#F97316] underline">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              Открыть заявку в WhatsApp
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты и чистая карта Leaflet без рекламы -->
+  <section id="contacts" class="py-14 sm:py-20 border-b border-white/10 bg-[#0B0D12]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-stretch">
+      <div class="lg:col-span-5 titan-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div class="text-xs uppercase tracking-widest text-[#F97316] font-semibold">Контакты</div>
+          <h2 class="text-2xl font-bold text-white">ст. Северская, ул. Западная, 11Б/Б</h2>
+          <div class="space-y-3 text-sm text-zinc-300">
+            <div class="flex items-center gap-3">
+              <i data-lucide="phone" class="w-5 h-5 text-[#F97316] shrink-0"></i>
+              <a href="tel:+79180962900" class="text-white font-semibold hover:text-[#F97316]">+7 (918) 096-29-00</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <i data-lucide="clock" class="w-5 h-5 text-[#F97316] shrink-0"></i>
+              <span>Ежедневно: 09:00 – 20:00</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i data-lucide="credit-card" class="w-5 h-5 text-[#F97316] shrink-0"></i>
+              <span>Оплата картой, наличными и по СБП / QR</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="https://wa.me/79180962900" target="_blank" rel="noopener noreferrer" class="btn-orange px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm inline-flex items-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>WhatsApp</span>
+          </a>
+          <a href="https://t.me/AvtoBany" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#07080A] border border-white/15 hover:border-[#F97316] text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 transition">
+            <i data-lucide="send" class="w-4 h-4 text-[#F97316]"></i>
+            <span>Telegram</span>
+          </a>
+          <a href="https://vk.ru/idaramvahtanbovich" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#07080A] border border-white/15 hover:border-[#F97316] text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 transition">
+            <span>ВКонтакте</span>
+          </a>
+          <a href="https://yandex.ru/maps/?rtext=~44.854236,38.661281" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#07080A] border border-white/15 hover:border-[#F97316] text-zinc-200 font-semibold text-xs sm:text-sm inline-flex items-center gap-2 transition">
+            <i data-lucide="navigation" class="w-4 h-4 text-[#F97316]"></i>
+            <span>Маршрут</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 min-h-[340px] rounded-2xl overflow-hidden border border-white/10 relative z-10 bg-[#07080A]">
+        <div id="pav-map" class="w-full h-full min-h-[340px]"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Футер (3 вкладки 152-ФЗ) -->
+  <footer class="pt-10 pb-24 sm:pb-10 bg-[#07080A] text-xs text-zinc-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>АвтоБаня · PAV Deteiling club • ст. Северская, ул. Западная, 11Б/Б • +7 (918) 096-29-00</div>
+        <div class="flex flex-wrap gap-4">
+          <button type="button" onclick="openLegalModal('privacy')" class="hover:text-white underline">Политика конфиденциальности (152-ФЗ)</button>
+          <button type="button" onclick="openLegalModal('terms')" class="hover:text-white underline">Пользовательское соглашение и оферта</button>
+          <button type="button" onclick="openLegalModal('cookies')" class="hover:text-white underline">Политика Cookie</button>
+        </div>
+      </div>
+      <div class="pt-3 border-t border-white/10 text-[11px] text-zinc-500">
+        ХОСТИНГ И БАЗЫ ДАННЫХ — РОССИЙСКАЯ ФЕДЕРАЦИЯ (Ч. 5 СТ. 18 152-ФЗ)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модалка правовых документов (z-[9999], адаптивные вкладки) -->
+  <div id="legal-modal" class="fixed inset-0 z-[9999] hidden bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-4">
+    <div class="titan-card rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-3 sm:p-4 border-b border-white/10 flex items-start justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+          <button type="button" onclick="switchLegalTab('privacy')" id="ltab-privacy" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#F97316] text-[#07080A]">Политика 152-ФЗ</button>
+          <button type="button" onclick="switchLegalTab('terms')" id="ltab-terms" class="px-3 py-1.5 rounded-lg text-xs font-bold text-zinc-400 hover:text-white">Оферта (ст. 437)</button>
+          <button type="button" onclick="switchLegalTab('cookies')" id="ltab-cookies" class="px-3 py-1.5 rounded-lg text-xs font-bold text-zinc-400 hover:text-white">Cookie</button>
+        </div>
+        <button type="button" onclick="closeLegalModal()" class="text-zinc-400 hover:text-white p-1 shrink-0" aria-label="Закрыть">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 overflow-y-auto text-sm text-zinc-300 space-y-4 leading-relaxed">
+        <div id="lpanel-privacy" class="space-y-3">
+          <h3 class="text-white font-bold text-base">Политика обработки персональных данных (152-ФЗ)</h3>
+          <p><strong class="text-white">1. Оператор персональных данных:</strong> детейлинг-центр «АвтоБаня · PAV Deteiling club» (реквизиты ИП/ООО, ИНН и ОГРНИП указываются в чеке/заказ-наряде при оказании услуг), адрес: Краснодарский край, ст. Северская, ул. Западная, 11Б/Б, телефон: +7 (918) 096-29-00.</p>
+          <p><strong class="text-white">2. Цели и состав данных:</strong> имя, телефон и выбранные услуги/класс автомобиля обрабатываются исключительно для расчёта предварительной стоимости, записи в бокс и обратной связи с клиентом.</p>
+          <p><strong class="text-white">3. Локализация данных в РФ:</strong> при работе на российском хостинге запись и хранение персональных данных граждан РФ осуществляются на серверах на территории Российской Федерации (ч. 5 ст. 18 152-ФЗ). Переход в мессенджер инициируется пользователем самостоятельно.</p>
+          <p><strong class="text-white">4. Сроки хранения и защита:</strong> данные хранятся до завершения оказания услуги либо до отзыва согласия, не передаются третьим лицам и уничтожаются в течение 30 дней после отзыва.</p>
+          <p><strong class="text-white">5. Порядок отзыва согласия:</strong> клиент вправе отозвать согласие по телефону +7 (918) 096-29-00 или по адресу комплекса. Срок ответа — до 10 рабочих дней.</p>
+        </div>
+        <div id="lpanel-terms" class="hidden space-y-3">
+          <h3 class="text-white font-bold text-base">Пользовательское соглашение и отказ от публичной оферты</h3>
+          <p><strong class="text-white">1. Сведения об исполнителе (ст. 9 ЗоЗПП) и отказ от оферты (ст. 437 ГК РФ):</strong> «АвтоБаня · PAV Deteiling club», ст. Северская, ул. Западная, 11Б/Б, тел.: +7 (918) 096-29-00. Вся информация о ценах услуг и результаты мини-калькулятора носят ознакомительный характер и не являются публичной офертой по ст. 437 ГК РФ.</p>
+          <p><strong class="text-white">2. Порядок оценки и оплаты:</strong> точная стоимость зависит от габаритов автомобиля, степени загрязнения и состояния ЛКП и согласовывается мастером при осмотре авто в боксе. Оплата возможна банковской картой, наличными или через СБП / QR.</p>
+          <p><strong class="text-white">3. Перенос и отмена записи:</strong> клиент вправе перенести или отменить бронь бокса без штрафов, предупредив администратора по телефону или в мессенджере.</p>
+        </div>
+        <div id="lpanel-cookies" class="hidden space-y-3">
+          <h3 class="text-white font-bold text-base">Политика использования файлов Cookie</h3>
+          <p><strong class="text-white">1. Технические Cookie:</strong> необходимы для работы мини-калькулятора, вкладок документов и сохранения статуса закрытия баннера Cookie (<code class="text-orange-400">localStorage</code>).</p>
+          <p><strong class="text-white">2. Аналитические Cookie:</strong> могут применяться для обезличенного анализа посещаемости без передачи данных запрещённым в РФ ресурсам.</p>
+          <p><strong class="text-white">3. Отключение в браузере:</strong> вы можете ограничить или отключить сохранение Cookie в настройках своего браузера.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Компактный Cookie-баннер -->
+  <div id="cookie-banner" class="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-4 sm:max-w-sm z-40 hidden titan-card rounded-xl p-3.5 shadow-2xl flex items-center justify-between gap-3">
+    <p class="text-[11px] sm:text-xs text-zinc-300 leading-snug">Используем cookie для работы сайта и калькулятора.</p>
+    <button type="button" onclick="acceptCookies()" class="btn-orange px-3 py-1.5 rounded-lg font-bold text-xs whitespace-nowrap shrink-0">Принять</button>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    function scrollCarousel(id, offset) {
+      document.getElementById(id).scrollBy({ left: offset, behavior: 'smooth' });
+    }
+
+    function calcPavPrice() {
+      const k = parseFloat(document.getElementById('car-class').value) || 1;
+      const classLabel = document.getElementById('car-class').options[document.getElementById('car-class').selectedIndex].text.split('(')[0].trim();
+      const checked = Array.from(document.querySelectorAll('.pav-srv:checked'));
+      let sum = 0;
+      const names = [];
+      checked.forEach(el => {
+        sum += parseInt(el.value, 10) || 0;
+        names.push(el.dataset.name);
+      });
+      const total = Math.round(sum * k);
+      document.getElementById('pav-total').textContent = total > 0 ? `от ${total.toLocaleString('ru-RU')} ₽` : '0 ₽';
+      document.getElementById('pav-summary').textContent = names.length
+        ? `Выбрано: ${names.join(', ')} (${classLabel}).`
+        : 'Выберите хотя бы одну услугу из списка.';
+      const msgText = names.length
+        ? `Здравствуйте! Расчёт на сайте АвтоБаня · PAV Deteiling (${classLabel}): ${names.join(', ')}. Ориентировочно от ${total.toLocaleString('ru-RU')} ₽. Подскажите свободное время?`
+        : 'Здравствуйте! Хочу записаться в АвтоБаня · PAV Deteiling.';
+      document.getElementById('pav-wa-btn').href = `https://wa.me/79180962900?text=${encodeURIComponent(msgText)}`;
+    }
+    calcPavPrice();
+
+    function togglePavSubmit() {
+      document.getElementById('pav-submit').disabled = !document.getElementById('pav-consent').checked;
+    }
+
+    function submitPavLead(e) {
+      e.preventDefault();
+      const name = document.getElementById('pav-name').value.trim();
+      const phone = document.getElementById('pav-phone').value.trim();
+      document.getElementById('pav-status-text').textContent = `Спасибо, ${name}! Заявка на номер ${phone} сформирована.`;
+      document.getElementById('pav-wa-direct').href = `https://wa.me/79180962900?text=${encodeURIComponent(`Здравствуйте! Заявка на запись. Имя: ${name}, тел.: ${phone}.`)}`;
+      document.getElementById('pav-status').classList.remove('hidden');
+      e.target.reset();
+      togglePavSubmit();
+    }
+
+    function openLegalModal(tab) {
+      document.getElementById('legal-modal').classList.remove('hidden');
+      document.getElementById('legal-modal').classList.add('flex');
+      switchLegalTab(tab);
+    }
+    function closeLegalModal() {
+      document.getElementById('legal-modal').classList.add('hidden');
+      document.getElementById('legal-modal').classList.remove('flex');
+    }
+    function switchLegalTab(tab) {
+      ['privacy', 'terms', 'cookies'].forEach(t => {
+        document.getElementById('lpanel-' + t).classList.add('hidden');
+        const b = document.getElementById('ltab-' + t);
+        b.classList.remove('bg-[#F97316]', 'text-[#07080A]');
+        b.classList.add('text-zinc-400');
+      });
+      document.getElementById('lpanel-' + tab).classList.remove('hidden');
+      const active = document.getElementById('ltab-' + tab);
+      active.classList.add('bg-[#F97316]', 'text-[#07080A]');
+      active.classList.remove('text-zinc-400');
+    }
+
+    if (!localStorage.getItem('cookie_consent_accepted')) {
+      document.getElementById('cookie-banner').classList.remove('hidden');
+    }
+    function acceptCookies() {
+      localStorage.setItem('cookie_consent_accepted', 'true');
+      document.getElementById('cookie-banner').classList.add('hidden');
+    }
+
+    (function initPavMap() {
+      if (typeof L === 'undefined') return;
+      const coords = [44.854236, 38.661281];
+      const map = L.map('pav-map', {
+        center: coords,
+        zoom: 16,
+        attributionControl: false,
+        scrollWheelZoom: false
+      });
+      L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+      const pin = L.divIcon({
+        className: 'custom-pin',
+        html: '<div style="width:20px;height:20px;border-radius:50%;background:#F97316;border:3px solid #07080A;box-shadow:0 0 0 6px rgba(249,115,22,0.3);"></div>',
+        iconSize: [20, 20],
+        iconAnchor: [10, 10]
+      });
+      L.marker(coords, { icon: pin }).addTo(map)
+        .bindPopup('<div style="font-size:13px;line-height:1.4;"><strong style="color:#F97316;">АвтоБаня · PAV Deteiling</strong><br/>ст. Северская, ул. Западная, 11Б/Б<br/><span style="color:#9CA3AF;">Ежедневно 09:00–20:00</span></div>')
+        .openPopup();
+    })();
+  </script>
+</body>
+</html>
