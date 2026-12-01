@@ -76,16 +76,7 @@
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, box-shadow 0.25s ease;
     }
     .btn-orange:hover { transform: translateY(-2px); opacity: 0.96; box-shadow: 0 14px 34px -4px rgba(249,115,22,0.62); }
-    @keyframes marquee-scroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-track { display: flex; width: max-content; animation: marquee-scroll 34s linear infinite; }
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
-    .marquee-mask {
-      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-    }
+    .marquee-track { display: flex; }
     .reveal {
       opacity: 0;
       transform: translateY(16px);
@@ -233,10 +224,10 @@
           <h2 class="font-display text-2xl sm:text-4xl font-bold uppercase text-white">Услуги и цены</h2>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="scrollCarousel('services-track', -310)" class="w-10 h-10 rounded-[3px] bg-[#0C0E12] border border-white/15 flex items-center justify-center hover:border-[#F97316] transition" aria-label="Назад">
+          <button type="button" onclick="loopCarousel('services-track', -1)" class="w-10 h-10 rounded-[3px] bg-[#0C0E12] border border-white/15 flex items-center justify-center hover:border-[#F97316] transition" aria-label="Назад">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
           </button>
-          <button type="button" onclick="scrollCarousel('services-track', 310)" class="w-10 h-10 rounded-[3px] bg-[#0C0E12] border border-white/15 flex items-center justify-center hover:border-[#F97316] transition" aria-label="Вперёд">
+          <button type="button" onclick="loopCarousel('services-track', 1)" class="w-10 h-10 rounded-[3px] bg-[#0C0E12] border border-white/15 flex items-center justify-center hover:border-[#F97316] transition" aria-label="Вперёд">
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
         </div>
@@ -510,23 +501,31 @@
     </div>
   </section>
 
-  <!-- Отзывы (бесконечная плавно бегущая лента Marquee) -->
-  <section id="reviews" class="py-14 sm:py-20 border-b border-white/10 bg-[#0A0C10] overflow-hidden reveal">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-      <div>
-        <div class="font-mono-num text-xs uppercase tracking-widest text-[#F97316] font-bold mb-1.5">// РЕЙТИНГ 5.0 ★</div>
-        <h2 class="font-display text-2xl sm:text-4xl font-bold uppercase text-white mb-1">28 отзывов на Яндекс Картах</h2>
-        <p class="text-sm text-zinc-400">Лента крутится автоматически — наведите курсор, чтобы остановить и прочитать.</p>
+  <!-- Отзывы (управляемая зацикленная карусель без конца: листается вручную по кругу) -->
+  <section id="reviews" class="py-14 sm:py-20 border-b border-white/10 bg-[#0A0C10] reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="font-mono-num text-xs uppercase tracking-widest text-[#F97316] font-bold mb-1.5">// РЕЙТИНГ 5.0 ★</div>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold uppercase text-white mb-1">28 отзывов на Яндекс Картах</h2>
+          <p class="text-sm text-zinc-400">Листайте отзывы стрелками или свайпом — карусель зациклена по кругу.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="https://yandex.ru/maps/org/pav_deteiling/105556338960/reviews/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-[3px] bg-[#0C0E12] border border-white/15 hover:border-[#F97316] text-xs font-bold uppercase tracking-wider text-zinc-200 transition whitespace-nowrap">
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#F97316]"></i>
+            <span>Все отзывы</span>
+          </a>
+          <button type="button" onclick="loopCarousel('reviews-track', -1)" class="w-10 h-10 rounded-[3px] bg-[#0C0E12] border border-white/15 flex items-center justify-center hover:border-[#F97316] transition" aria-label="Предыдущий отзыв">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <button type="button" onclick="loopCarousel('reviews-track', 1)" class="w-10 h-10 rounded-[3px] bg-[#0C0E12] border border-white/15 flex items-center justify-center hover:border-[#F97316] transition" aria-label="Следующий отзыв">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
       </div>
-      <a href="https://yandex.ru/maps/org/pav_deteiling/105556338960/reviews/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-[3px] bg-[#0C0E12] border border-white/15 hover:border-[#F97316] text-xs font-bold uppercase tracking-wider text-zinc-200 transition whitespace-nowrap self-start sm:self-auto">
-        <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#F97316]"></i>
-        <span>Все 28 отзывов на Картах</span>
-      </a>
-    </div>
 
-    <div class="marquee-wrap marquee-mask overflow-hidden">
-      <div class="marquee-track gap-5 px-4">
-        <div class="w-[290px] sm:w-[360px] shrink-0 sharp-card rounded-[3px] p-6 space-y-3">
+      <div id="reviews-track" class="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2">
+        <div class="w-[285px] sm:w-[calc(33.333%-11px)] shrink-0 snap-start sharp-card spotlight-card rounded-[3px] p-6 space-y-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-[3px] icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
@@ -537,7 +536,7 @@
           <p class="text-sm text-zinc-300 leading-relaxed">«Качество мойки на высшем уровне, использовали хорошую автохимию без разводов. Комфортная зона ожидания с удобными креслами и кофе».</p>
         </div>
 
-        <div class="w-[290px] sm:w-[360px] shrink-0 sharp-card rounded-[3px] p-6 space-y-3">
+        <div class="w-[285px] sm:w-[calc(33.333%-11px)] shrink-0 snap-start sharp-card spotlight-card rounded-[3px] p-6 space-y-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-[3px] icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
@@ -548,7 +547,7 @@
           <p class="text-sm text-zinc-300 leading-relaxed">«Ребята ответственно подходят к задаче, руководитель Арам лично проверяет каждый авто перед выдачей на наличие недочётов. Качество бесспорно лучшее».</p>
         </div>
 
-        <div class="w-[290px] sm:w-[360px] shrink-0 sharp-card rounded-[3px] p-6 space-y-3">
+        <div class="w-[285px] sm:w-[calc(33.333%-11px)] shrink-0 snap-start sharp-card spotlight-card rounded-[3px] p-6 space-y-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-[3px] icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
@@ -559,52 +558,7 @@
           <p class="text-sm text-zinc-300 leading-relaxed">«Машину не помыли, а вылизали! Позже узнал о химчистке и сразу записался, в следующий раз на полировку фар и оклейку приеду».</p>
         </div>
 
-        <div class="w-[290px] sm:w-[360px] shrink-0 sharp-card rounded-[3px] p-6 space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-[3px] icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
-              <span class="text-white text-sm font-bold">Наталья Панченко</span>
-            </div>
-            <span class="font-mono-num text-xs font-bold text-[#F97316]">5.0 ★</span>
-          </div>
-          <p class="text-sm text-zinc-300 leading-relaxed">«Большой спектр услуг от мойки до комплекса. Можно оставить ключи или подождать в комнате ожидания с кофемашиной».</p>
-        </div>
-
-        <!-- Дубль для бесшовной прокрутки -->
-        <div class="w-[290px] sm:w-[360px] shrink-0 sharp-card rounded-[3px] p-6 space-y-3" aria-hidden="true">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-[3px] icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
-              <span class="text-white text-sm font-bold">Артур Х.</span>
-            </div>
-            <span class="font-mono-num text-xs font-bold text-[#F97316]">5.0 ★</span>
-          </div>
-          <p class="text-sm text-zinc-300 leading-relaxed">«Качество мойки на высшем уровне, использовали хорошую автохимию без разводов. Комфортная зона ожидания с удобными креслами и кофе».</p>
-        </div>
-
-        <div class="w-[290px] sm:w-[360px] shrink-0 sharp-card rounded-[3px] p-6 space-y-3" aria-hidden="true">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-[3px] icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
-              <span class="text-white text-sm font-bold">Сергей Исраелян</span>
-            </div>
-            <span class="font-mono-num text-xs font-bold text-[#F97316]">5.0 ★</span>
-          </div>
-          <p class="text-sm text-zinc-300 leading-relaxed">«Ребята ответственно подходят к задаче, руководитель Арам лично проверяет каждый авто перед выдачей на наличие недочётов. Качество бесспорно лучшее».</p>
-        </div>
-
-        <div class="w-[290px] sm:w-[360px] shrink-0 sharp-card rounded-[3px] p-6 space-y-3" aria-hidden="true">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-[3px] icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
-              <span class="text-white text-sm font-bold">Виталик Крикуненко</span>
-            </div>
-            <span class="font-mono-num text-xs font-bold text-[#F97316]">5.0 ★</span>
-          </div>
-          <p class="text-sm text-zinc-300 leading-relaxed">«Машину не помыли, а вылизали! Позже узнал о химчистке и сразу записался, в следующий раз на полировку фар и оклейку приеду».</p>
-        </div>
-
-        <div class="w-[290px] sm:w-[360px] shrink-0 sharp-card rounded-[3px] p-6 space-y-3" aria-hidden="true">
+        <div class="w-[285px] sm:w-[calc(33.333%-11px)] shrink-0 snap-start sharp-card spotlight-card rounded-[3px] p-6 space-y-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-[3px] icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
@@ -789,7 +743,34 @@
     });
 
     function scrollCarousel(id, offset) {
-      document.getElementById(id).scrollBy({ left: offset, behavior: 'smooth' });
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (offset > 0 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 10) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else if (offset < 0 && el.scrollLeft <= 10) {
+        el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: offset, behavior: 'smooth' });
+      }
+    }
+
+    function loopCarousel(id, dir) {
+      const el = document.getElementById(id);
+      if (!el || el.children.length < 2) return;
+      const step = (el.firstElementChild.offsetWidth || 320) + 16;
+      if (dir > 0) {
+        if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 12) {
+          el.appendChild(el.firstElementChild);
+          el.scrollLeft = Math.max(0, el.scrollLeft - step);
+        }
+        el.scrollBy({ left: step, behavior: 'smooth' });
+      } else {
+        if (el.scrollLeft <= 12) {
+          el.insertBefore(el.lastElementChild, el.firstElementChild);
+          el.scrollLeft += step;
+        }
+        el.scrollBy({ left: -step, behavior: 'smooth' });
+      }
     }
 
     function syncCardUI() {
