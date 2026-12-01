@@ -125,93 +125,78 @@
     </div>
   </header>
 
-  <!-- 1-й экран (Hero со светом, сеткой и живым индикатором боксов) -->
+  <!-- 1-й экран (Чистый Hero без перегруза: 5 элементов) -->
   <section class="relative border-b border-white/10 overflow-hidden bg-[#07080A] technical-grid">
     <div class="hero-glow absolute inset-0 pointer-events-none"></div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-      <div class="lg:col-span-7 min-w-0 space-y-5">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <a href="https://yandex.ru/maps/org/pav_deteiling/105556338960/" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#11141B] border border-orange-500/35 text-[11px] sm:text-xs text-zinc-200 hover:border-orange-400 transition max-w-full">
-            <i data-lucide="star" class="w-3.5 h-3.5 text-[#F97316] fill-[#F97316] shrink-0"></i>
-            <span class="leading-snug">5.0 на Яндекс Картах (28 отзывов) • ст. Северская</span>
-          </a>
-          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[11px] sm:text-xs text-emerald-300 font-semibold">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-            </span>
-            2 бокса открыты 09:00–20:00
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-6 min-w-0 space-y-6">
+        <a href="https://yandex.ru/maps/org/pav_deteiling/105556338960/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#11141B] border border-orange-500/35 text-xs text-zinc-200 hover:border-orange-400 transition max-w-full">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
           </span>
-        </div>
+          <span class="leading-snug">5.0 ★ Яндекс Карты (28 отзывов) • ст. Северская</span>
+        </a>
 
-        <h1 class="text-2xl sm:text-5xl font-extrabold leading-[1.15] tracking-tight text-white break-words">
-          АвтоБаня · <span class="text-[#F97316]">PAV Deteiling</span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-[1.12] tracking-tight text-white break-words">
+          Детейлинг и 3-фазная мойка <span class="text-[#F97316]">в Северской</span>
         </h1>
 
-        <p class="text-sm sm:text-lg text-zinc-300 max-w-2xl leading-relaxed">
-          Детейлинг-студия и трёхфазная мойка в ст. Северской на ул. Западной, 11Б/Б. Личный контроль качества каждого авто, 2 просторных бокса под сотовым светом и зона ожидания с кофе.
+        <p class="text-sm sm:text-lg text-zinc-300 max-w-xl leading-relaxed">
+          Трёхфазная мойка от 800 ₽, полировка, оклейка и керамика с личной проверкой качества. Ежедневно 09:00–20:00 на ул. Западной, 11Б/Б.
         </p>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
-          <div class="titan-card rounded-xl p-3 sm:p-3.5 min-w-0">
-            <div class="font-display text-base sm:text-xl font-bold text-[#F97316]">5.0 ★</div>
-            <div class="text-xs font-semibold text-white mt-0.5">Яндекс Карты</div>
-            <div class="text-[11px] text-zinc-400 mt-0.5">28 живых отзывов</div>
-          </div>
-          <div class="titan-card rounded-xl p-3 sm:p-3.5 min-w-0">
-            <div class="font-display text-base sm:text-xl font-bold text-[#F97316]">от 800 ₽</div>
-            <div class="text-xs font-semibold text-white mt-0.5">3-фазная мойка</div>
-            <div class="text-[11px] text-zinc-400 mt-0.5">Без разводов и пропусков</div>
-          </div>
-          <div class="titan-card rounded-xl p-3 sm:p-3.5 min-w-0">
-            <div class="font-display text-base sm:text-xl font-bold text-[#F97316]">2 бокса</div>
-            <div class="text-xs font-semibold text-white mt-0.5">LED-свет</div>
-            <div class="text-[11px] text-zinc-400 mt-0.5">Для мойки и детейлинга</div>
-          </div>
-          <div class="titan-card rounded-xl p-3 sm:p-3.5 min-w-0">
-            <div class="font-display text-base sm:text-xl font-bold text-[#F97316]">09–20</div>
-            <div class="text-xs font-semibold text-white mt-0.5">Ежедневно</div>
-            <div class="text-[11px] text-zinc-400 mt-0.5">Без выходных</div>
-          </div>
-        </div>
-
         <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
-          <a href="#calculator" class="btn-orange px-6 py-3.5 sm:py-4 rounded-xl font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2.5">
+          <a href="#calculator" class="btn-orange px-6 py-4 rounded-xl font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2.5">
             <i data-lucide="calculator" class="w-4 h-4"></i>
             <span>Рассчитать стоимость</span>
           </a>
-          <a href="https://wa.me/79180962900?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%90%D0%B2%D1%82%D0%BE%D0%91%D0%B0%D0%BD%D1%8E%20%C2%B7%20PAV%20Deteiling." target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 sm:py-4 rounded-xl bg-[#11141B] hover:bg-[#191E29] border border-white/15 text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 transition">
+          <a href="https://wa.me/79180962900?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%90%D0%B2%D1%82%D0%BE%D0%91%D0%B0%D0%BD%D1%8E%20%C2%B7%20PAV%20Deteiling." target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-xl bg-[#11141B] hover:bg-[#191E29] border border-white/15 text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 transition">
             <i data-lucide="message-circle" class="w-4 h-4 text-[#F97316]"></i>
             <span>Записаться в WhatsApp</span>
           </a>
         </div>
       </div>
 
-      <!-- Реальное фото BMW клиента студии -->
-      <div class="lg:col-span-5 min-w-0">
+      <!-- Чистое реальное фото BMW без лишних надписей -->
+      <div class="lg:col-span-6 min-w-0">
         <div class="titan-card rounded-2xl overflow-hidden shadow-2xl">
-          <div class="relative">
-            <img src="https://avatars.mds.yandex.net/get-altay/17677530/2a0000019cbfef16ee58d9fcbf7fbb0b0157/XXXL" alt="BMW в АвтоБаня PAV Deteiling ст. Северская" class="w-full h-64 sm:h-[390px] object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#07080A] via-transparent to-transparent"></div>
-            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-[11px] uppercase tracking-wider text-[#F97316] font-semibold">Реальное фото • ст. Северская</div>
-                <div class="text-sm sm:text-base font-bold text-white">АвтоБаня · PAV Deteiling club</div>
-              </div>
-              <span class="px-2.5 py-1 rounded-md bg-[#07080A]/85 border border-white/10 text-xs text-zinc-300 whitespace-nowrap shrink-0">Западная, 11Б/Б</span>
-            </div>
-          </div>
-          <div class="p-4 grid grid-cols-2 gap-3 border-t border-white/10 text-xs">
-            <div class="flex items-center gap-2 text-zinc-300">
-              <i data-lucide="coffee" class="w-4 h-4 text-[#F97316] shrink-0"></i>
-              <span>Зона ожидания с кафе и Wi-Fi</span>
-            </div>
-            <div class="flex items-center gap-2 text-zinc-300">
-              <i data-lucide="credit-card" class="w-4 h-4 text-[#F97316] shrink-0"></i>
-              <span>Карта и СБП / QR</span>
-            </div>
-          </div>
+          <img src="https://avatars.mds.yandex.net/get-altay/17677530/2a0000019cbfef16ee58d9fcbf7fbb0b0157/XXXL" alt="BMW в АвтоБаня PAV Deteiling ст. Северская" class="w-full h-64 sm:h-[420px] object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Полоса фактов доверия (отделена от 1-го экрана для воздуха) -->
+  <section class="border-b border-white/10 bg-[#0B0D12]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="titan-card rounded-xl p-4 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-lg icon-glow flex items-center justify-center shrink-0"><i data-lucide="star" class="w-4 h-4 text-[#F97316]"></i></span>
+        <div class="min-w-0">
+          <div class="font-display text-sm sm:text-base font-bold text-white">5.0 ★</div>
+          <div class="text-[11px] text-zinc-400">33 оценки на Картах</div>
+        </div>
+      </div>
+      <div class="titan-card rounded-xl p-4 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-lg icon-glow flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4 text-[#F97316]"></i></span>
+        <div class="min-w-0">
+          <div class="font-display text-sm sm:text-base font-bold text-white">от 800 ₽</div>
+          <div class="text-[11px] text-zinc-400">Трёхфазная мойка</div>
+        </div>
+      </div>
+      <div class="titan-card rounded-xl p-4 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-lg icon-glow flex items-center justify-center shrink-0"><i data-lucide="warehouse" class="w-4 h-4 text-[#F97316]"></i></span>
+        <div class="min-w-0">
+          <div class="font-display text-sm sm:text-base font-bold text-white">2 бокса</div>
+          <div class="text-[11px] text-zinc-400">Сотовый LED-свет</div>
+        </div>
+      </div>
+      <div class="titan-card rounded-xl p-4 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-lg icon-glow flex items-center justify-center shrink-0"><i data-lucide="coffee" class="w-4 h-4 text-[#F97316]"></i></span>
+        <div class="min-w-0">
+          <div class="font-display text-sm sm:text-base font-bold text-white">Кафе + СБП</div>
+          <div class="text-[11px] text-zinc-400">Зона отдыха и Wi-Fi</div>
         </div>
       </div>
     </div>
