@@ -22,15 +22,60 @@
     }
     h1, h2, h3, .font-display { font-family: 'Unbounded', sans-serif; }
     .titan-card {
-      background: linear-gradient(180deg, rgba(17,20,27,0.96) 0%, rgba(12,14,19,0.98) 100%);
+      background: linear-gradient(180deg, rgba(17,20,27,0.92) 0%, rgba(12,14,19,0.97) 100%);
       border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .titan-card:hover {
+      border-color: rgba(249,115,22,0.38);
+      box-shadow: 0 14px 36px -12px rgba(249,115,22,0.18);
+    }
+    .technical-grid {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 60% 35%, rgba(249,115,22,0.16) 0%, rgba(7,8,10,0) 65%);
+    }
+    .icon-glow {
+      background: linear-gradient(135deg, rgba(249,115,22,0.16) 0%, rgba(249,115,22,0.04) 100%);
+      border: 1px solid rgba(249,115,22,0.3);
+      box-shadow: 0 0 20px rgba(249,115,22,0.18);
     }
     .btn-orange {
       background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
       color: #07080A;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 10px 28px -6px rgba(249,115,22,0.45);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
     }
-    .btn-orange:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-orange:hover { transform: translateY(-2px); opacity: 0.96; box-shadow: 0 14px 34px -4px rgba(249,115,22,0.6); }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 34s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    .marquee-mask {
+      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
     .scrollbar-none::-webkit-scrollbar { display: none; }
     .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
     .leaflet-control-attribution, .leaflet-attribution-flag { display: none !important; }
@@ -80,15 +125,25 @@
     </div>
   </header>
 
-  <!-- 1-й экран (Hero) -->
-  <section class="relative border-b border-white/10 overflow-hidden bg-gradient-to-b from-[#0C0F15] to-[#07080A]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+  <!-- 1-й экран (Hero со светом, сеткой и живым индикатором боксов) -->
+  <section class="relative border-b border-white/10 overflow-hidden bg-[#07080A] technical-grid">
+    <div class="hero-glow absolute inset-0 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
       <div class="lg:col-span-7 min-w-0 space-y-5">
-        <a href="https://yandex.ru/maps/org/pav_deteiling/105556338960/" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#11141B] border border-orange-500/35 text-[11px] sm:text-xs text-zinc-200 hover:border-orange-400 transition max-w-full">
-          <i data-lucide="star" class="w-3.5 h-3.5 text-[#F97316] fill-[#F97316] shrink-0"></i>
-          <span class="leading-snug">5.0 на Яндекс Картах (33 оценки • 28 отзывов) • ст. Северская</span>
-        </a>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href="https://yandex.ru/maps/org/pav_deteiling/105556338960/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#11141B] border border-orange-500/35 text-[11px] sm:text-xs text-zinc-200 hover:border-orange-400 transition max-w-full">
+            <i data-lucide="star" class="w-3.5 h-3.5 text-[#F97316] fill-[#F97316] shrink-0"></i>
+            <span class="leading-snug">5.0 на Яндекс Картах (28 отзывов) • ст. Северская</span>
+          </a>
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[11px] sm:text-xs text-emerald-300 font-semibold">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            2 бокса открыты 09:00–20:00
+          </span>
+        </div>
 
         <h1 class="text-2xl sm:text-5xl font-extrabold leading-[1.15] tracking-tight text-white break-words">
           АвтоБаня · <span class="text-[#F97316]">PAV Deteiling</span>
@@ -416,54 +471,109 @@
     </div>
   </section>
 
-  <!-- Отзывы (реальные с Яндекс Карт, рейтинг 5.0) -->
-  <section id="reviews" class="py-14 sm:py-20 border-b border-white/10 bg-[#0B0D12]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="flex items-end justify-between gap-4 mb-6">
-        <div>
-          <div class="text-xs uppercase tracking-widest text-[#F97316] font-semibold mb-1.5">Рейтинг 5.0 ★</div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-1">28 отзывов на Яндекс Картах</h2>
-          <p class="text-sm text-zinc-400">Реальные оценки водителей из ст. Северской и края.</p>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="scrollCarousel('reviews-track', -310)" class="w-10 h-10 rounded-xl bg-[#11141B] border border-white/10 flex items-center justify-center hover:border-[#F97316] transition" aria-label="Назад">
-            <i data-lucide="arrow-left" class="w-4 h-4"></i>
-          </button>
-          <button type="button" onclick="scrollCarousel('reviews-track', 310)" class="w-10 h-10 rounded-xl bg-[#11141B] border border-white/10 flex items-center justify-center hover:border-[#F97316] transition" aria-label="Вперёд">
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-        </div>
+  <!-- Отзывы (бесконечная плавно бегущая лента Marquee на ПК + свайп на мобилке, без обрезанных кнопок) -->
+  <section id="reviews" class="py-14 sm:py-20 border-b border-white/10 bg-[#0B0D12] overflow-hidden reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div class="text-xs uppercase tracking-widest text-[#F97316] font-semibold mb-1.5">Рейтинг 5.0 ★ • Живые отзывы</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-1">28 отзывов на Яндекс Картах</h2>
+        <p class="text-sm text-zinc-400">Лента крутится автоматически — наведите курсор, чтобы остановить и прочитать.</p>
       </div>
+      <a href="https://yandex.ru/maps/org/pav_deteiling/105556338960/reviews/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#11141B] border border-white/10 hover:border-[#F97316] text-xs font-semibold text-zinc-200 transition whitespace-nowrap self-start sm:self-auto">
+        <i data-lucide="external-link" class="w-3.5 h-3.5 text-[#F97316]"></i>
+        <span>Все 28 отзывов на Картах</span>
+      </a>
+    </div>
 
-      <div id="reviews-track" class="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2">
-        <div class="min-w-[280px] sm:min-w-[340px] snap-start titan-card p-6 rounded-2xl space-y-3">
+    <!-- Бесконечная лента отзывов с мягкой маской по краям -->
+    <div class="marquee-wrap marquee-mask overflow-hidden">
+      <div class="marquee-track gap-5 px-4">
+        <!-- Набор 1 -->
+        <div class="w-[290px] sm:w-[360px] shrink-0 titan-card p-6 rounded-2xl space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-[#F97316] text-sm font-bold">Артур Х.</span>
-            <span class="text-xs text-zinc-400">5.0 ★</span>
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
+              <span class="text-white text-sm font-bold">Артур Х.</span>
+            </div>
+            <span class="text-xs font-bold text-[#F97316]">5.0 ★</span>
           </div>
           <p class="text-sm text-zinc-300 leading-relaxed">«Качество мойки на высшем уровне, использовали хорошую автохимию без разводов. Комфортная зона ожидания с удобными креслами и кофе».</p>
         </div>
 
-        <div class="min-w-[280px] sm:min-w-[340px] snap-start titan-card p-6 rounded-2xl space-y-3">
+        <div class="w-[290px] sm:w-[360px] shrink-0 titan-card p-6 rounded-2xl space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-[#F97316] text-sm font-bold">Сергей Исраелян</span>
-            <span class="text-xs text-zinc-400">5.0 ★</span>
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
+              <span class="text-white text-sm font-bold">Сергей Исраелян</span>
+            </div>
+            <span class="text-xs font-bold text-[#F97316]">5.0 ★</span>
           </div>
           <p class="text-sm text-zinc-300 leading-relaxed">«Ребята ответственно подходят к задаче, руководитель Арам лично проверяет каждый авто перед выдачей на наличие недочётов. Качество бесспорно лучшее».</p>
         </div>
 
-        <div class="min-w-[280px] sm:min-w-[340px] snap-start titan-card p-6 rounded-2xl space-y-3">
+        <div class="w-[290px] sm:w-[360px] shrink-0 titan-card p-6 rounded-2xl space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-[#F97316] text-sm font-bold">Виталик Крикуненко</span>
-            <span class="text-xs text-zinc-400">5.0 ★</span>
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
+              <span class="text-white text-sm font-bold">Виталик Крикуненко</span>
+            </div>
+            <span class="text-xs font-bold text-[#F97316]">5.0 ★</span>
           </div>
           <p class="text-sm text-zinc-300 leading-relaxed">«Машину не помыли, а вылизали! Позже узнал о химчистке и сразу записался, в следующий раз на полировку фар и оклейку приеду».</p>
         </div>
 
-        <div class="min-w-[280px] sm:min-w-[340px] snap-start titan-card p-6 rounded-2xl space-y-3">
+        <div class="w-[290px] sm:w-[360px] shrink-0 titan-card p-6 rounded-2xl space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-[#F97316] text-sm font-bold">Наталья Панченко</span>
-            <span class="text-xs text-zinc-400">5.0 ★</span>
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
+              <span class="text-white text-sm font-bold">Наталья Панченко</span>
+            </div>
+            <span class="text-xs font-bold text-[#F97316]">5.0 ★</span>
+          </div>
+          <p class="text-sm text-zinc-300 leading-relaxed">«Большой спектр услуг от мойки до комплекса. Можно оставить ключи или подождать в комнате ожидания с кофемашиной».</p>
+        </div>
+
+        <!-- Набор 2 (дубль для бесшовного бесконечного вращения) -->
+        <div class="w-[290px] sm:w-[360px] shrink-0 titan-card p-6 rounded-2xl space-y-3" aria-hidden="true">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
+              <span class="text-white text-sm font-bold">Артур Х.</span>
+            </div>
+            <span class="text-xs font-bold text-[#F97316]">5.0 ★</span>
+          </div>
+          <p class="text-sm text-zinc-300 leading-relaxed">«Качество мойки на высшем уровне, использовали хорошую автохимию без разводов. Комфортная зона ожидания с удобными креслами и кофе».</p>
+        </div>
+
+        <div class="w-[290px] sm:w-[360px] shrink-0 titan-card p-6 rounded-2xl space-y-3" aria-hidden="true">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
+              <span class="text-white text-sm font-bold">Сергей Исраелян</span>
+            </div>
+            <span class="text-xs font-bold text-[#F97316]">5.0 ★</span>
+          </div>
+          <p class="text-sm text-zinc-300 leading-relaxed">«Ребята ответственно подходят к задаче, руководитель Арам лично проверяет каждый авто перед выдачей на наличие недочётов. Качество бесспорно лучшее».</p>
+        </div>
+
+        <div class="w-[290px] sm:w-[360px] shrink-0 titan-card p-6 rounded-2xl space-y-3" aria-hidden="true">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
+              <span class="text-white text-sm font-bold">Виталик Крикуненко</span>
+            </div>
+            <span class="text-xs font-bold text-[#F97316]">5.0 ★</span>
+          </div>
+          <p class="text-sm text-zinc-300 leading-relaxed">«Машину не помыли, а вылизали! Позже узнал о химчистке и сразу записался, в следующий раз на полировку фар и оклейку приеду».</p>
+        </div>
+
+        <div class="w-[290px] sm:w-[360px] shrink-0 titan-card p-6 rounded-2xl space-y-3" aria-hidden="true">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg icon-glow flex items-center justify-center"><i data-lucide="user-check" class="w-4 h-4 text-[#F97316]"></i></span>
+              <span class="text-white text-sm font-bold">Наталья Панченко</span>
+            </div>
+            <span class="text-xs font-bold text-[#F97316]">5.0 ★</span>
           </div>
           <p class="text-sm text-zinc-300 leading-relaxed">«Большой спектр услуг от мойки до комплекса. Можно оставить ключи или подождать в комнате ожидания с кофемашиной».</p>
         </div>
@@ -709,6 +819,23 @@
       L.marker(coords, { icon: pin }).addTo(map)
         .bindPopup('<div style="font-size:13px;line-height:1.4;"><strong style="color:#F97316;">АвтоБаня · PAV Deteiling</strong><br/>ст. Северская, ул. Западная, 11Б/Б<br/><span style="color:#9CA3AF;">Ежедневно 09:00–20:00</span></div>')
         .openPopup();
+    })();
+
+    (function initReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => io.observe(el));
     })();
   </script>
 </body>
